@@ -1,0 +1,153 @@
+{
+  "config": {
+    "argv": [
+      "D:\\node.exe",
+      "C:\\Users\\lenovo\\orca\\workspaces\\pulseframe-music-visualizer\\qa-codex-review\\03_reference_app\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "../04_rubric/verify.spec.ts"
+    ],
+    "configFile": "C:\\Users\\lenovo\\orca\\workspaces\\pulseframe-music-visualizer\\qa-codex-review\\03_reference_app\\playwright.config.ts",
+    "rootDir": "C:/Users/lenovo/orca/workspaces/pulseframe-music-visualizer/qa-codex-review/04_rubric",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/lenovo/AppData/Local/Temp/pulseframe-studio-playwright-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/lenovo/orca/workspaces/pulseframe-music-visualizer/qa-codex-review/04_rubric",
+        "testIgnore": [],
+        "testMatch": [
+          "verify.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\lenovo\\AppData\\Local\\Temp\\pulseframe-studio-playwright-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\lenovo\\orca\\workspaces\\pulseframe-music-visualizer\\qa-codex-review\\04_rubric",
+        "snapshotDir": "C:\\Users\\lenovo\\orca\\workspaces\\pulseframe-music-visualizer\\qa-codex-review\\04_rubric",
+        "testIgnore": [],
+        "testMatch": "verify.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5175",
+          "browserName": "chromium",
+          "headless": true,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\lenovo\\orca\\workspaces\\pulseframe-music-visualizer\\qa-codex-review\\04_rubric\\evidence\\playwright-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview -- --host 127.0.0.1 --port 5175 --strictPort",
+      "url": "http://127.0.0.1:5175",
+      "reuseExistingServer": false,
+      "timeout": 30000
+    }
+  },
+  "suites": [
+    {
+      "title": "verify.spec.ts",
+      "file": "verify.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "PulseFrame requirements, rendering, responsive layout, and WebM export",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5249,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T10:57:53.524Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f7b216369e2b571fd06c-cbc7313e511e28de9de4",
+          "file": "verify.spec.ts",
+          "line": 63,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-28T10:57:52.247Z",
+    "duration": 7055.636,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

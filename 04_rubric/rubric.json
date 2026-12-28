@@ -1,0 +1,119 @@
+{
+  "project": "PulseFrame Studio",
+  "evaluation": {
+    "values": ["是", "否"],
+    "pass": "是",
+    "fail": "否",
+    "rule": "每项仅按其 pass_when 评为是或否；边界不满足严格不等式。"
+  },
+  "criteria": [
+    {
+      "id": "F-REQ-01",
+      "dimension": "功能",
+      "requirement_id": "REQ-01",
+      "criterion": "两首内置曲目数据与输入规格一致；播放、暂停、切换曲目均可用。",
+      "pass_when": "数据一致且三个控制行为均成功",
+      "fail_when": "任一数据或控制行为不符合",
+      "evidence": "02_inputs/demo_synth_tracks.json、03_reference_app/src/data/demo_synth_tracks.json 与控制行为记录"
+    },
+    {
+      "id": "F-REQ-02",
+      "dimension": "功能",
+      "requirement_id": "REQ-02",
+      "criterion": "通过选择器和拖放任一路径可载入本地 audio/*，显示文件名与时长，并可切回内置曲目。",
+      "pass_when": "两种导入方式、信息显示和切回均成功",
+      "fail_when": "任一项失败",
+      "evidence": "Playwright 本地音频文件选择与拖放记录"
+    },
+    {
+      "id": "F-REQ-03",
+      "dimension": "功能",
+      "requirement_id": "REQ-03",
+      "criterion": "运行时提供 6 个规范频段电平，并由播放驱动频谱和低频节拍响应。",
+      "pass_when": "六频段齐全且播放时有更新",
+      "fail_when": "频段缺失或播放时无更新",
+      "evidence": "六频段标签、电平 DOM 与确定性播放状态"
+    },
+    {
+      "id": "V-REQ-04",
+      "dimension": "视觉",
+      "requirement_id": "REQ-04",
+      "criterion": "三种指定预设可在播放期间切换；状态、活动按钮和 Canvas 图像随预设更新。",
+      "pass_when": "三种预设均满足全部条件",
+      "fail_when": "任一预设未满足",
+      "evidence": "Playwright 预设断言及 01、02、03 号截图"
+    },
+    {
+      "id": "F-REQ-05",
+      "dimension": "功能",
+      "requirement_id": "REQ-05",
+      "criterion": "灵敏度和平滑度滑块可连续调整，精确读数与只读状态即时同步。",
+      "pass_when": "两个滑块和状态值都同步",
+      "fail_when": "任一滑块或读数不同步",
+      "evidence": "滑块读数与 window.__PULSEFRAME_STATE__"
+    },
+    {
+      "id": "V-REQ-06",
+      "dimension": "视觉",
+      "requirement_id": "REQ-06",
+      "criterion": "播放时间/总时长、可拖动时间轴和字幕输入均工作；字幕完整绘制在 Canvas 安全区内。",
+      "pass_when": "全部可用且字幕未越出画布安全区",
+      "fail_when": "任一功能不可用或字幕被截断",
+      "evidence": "时间轴、字幕控件与 Canvas 截图"
+    },
+    {
+      "id": "V-REQ-07",
+      "dimension": "视觉",
+      "requirement_id": "REQ-07",
+      "criterion": "16:9 对应 1280×720，9:16 对应 720×1280；状态、边框和构图同步更新且无裁切/重叠。",
+      "pass_when": "两比例均满足尺寸与构图条件",
+      "fail_when": "任一比例不符或画面裁切/重叠",
+      "evidence": "画布宽高、画幅标签、状态和 04 号截图"
+    },
+    {
+      "id": "F-REQ-08",
+      "dimension": "功能",
+      "requirement_id": "REQ-08",
+      "criterion": "Canvas 以 30fps 录制并能下载非空 .webm；最近导出大小大于 10240 字节并显示 MIME。",
+      "pass_when": "文件扩展名正确且大小 >10240 字节、MIME 有值",
+      "fail_when": "导出失败、扩展名错误或大小 ≤10240 字节",
+      "evidence": "evidence/pulseframe-test-export.webm 与导出状态"
+    },
+    {
+      "id": "Q-REQ-09",
+      "dimension": "定量",
+      "requirement_id": "REQ-09",
+      "criterion": "构建产物中外部 http:// 或 https:// 资源引用数为 0；运行时外部网络请求数为 0。",
+      "pass_when": "两项计数均为 0",
+      "fail_when": "任一计数大于 0",
+      "evidence": "Playwright 静态 dist 扫描与运行时请求记录"
+    },
+    {
+      "id": "Q-REQ-10",
+      "dimension": "定量",
+      "requirement_id": "REQ-10",
+      "criterion": "?testMode=1 首屏 FCP <2000ms；只读状态完整；动画跨帧 Canvas 像素变化数 >0。",
+      "pass_when": "三个门槛全部满足",
+      "fail_when": "任一门槛不满足",
+      "evidence": "Playwright 首屏时序、状态快照和像素差异报告"
+    },
+    {
+      "id": "V-REQ-11",
+      "dimension": "视觉",
+      "requirement_id": "REQ-11",
+      "criterion": "深色工作台、清晰画布与控制区在 1280×720、960×720、768×720 均无水平溢出或右侧文本裁切；录制时画幅切换锁定。",
+      "pass_when": "所有尺寸与录制锁定均通过",
+      "fail_when": "任一尺寸溢出/裁切或录制中仍可切换",
+      "evidence": "三视口 DOM 几何与滚动宽度检查、录制态断言"
+    },
+    {
+      "id": "Q-REQ-12",
+      "dimension": "定量",
+      "requirement_id": "REQ-12",
+      "criterion": "npm ci、npm run typecheck、npm run build 与结构检查均以退出码 0 完成；必需工程文件齐全。",
+      "pass_when": "四项均通过且文件齐全",
+      "fail_when": "任一命令失败或必需文件缺失",
+      "evidence": "命令执行结果与 check_structure.mjs"
+    }
+  ]
+}

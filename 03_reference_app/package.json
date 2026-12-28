@@ -11,6 +11,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "typescript": "^5.7.3",
     "vite": "^6.2.0"
   }

@@ -1,0 +1,37 @@
+{
+  "consoleErrors": [],
+  "pageErrors": [],
+  "runtimeExternalRequests": [],
+  "externalDistReferences": 0,
+  "firstContentfulPaintMs": 136,
+  "framePixelDelta": 213618,
+  "layout": [
+    {
+      "viewportWidth": 1280,
+      "documentClientWidth": 1280,
+      "documentScrollWidth": 1280,
+      "panelClientWidth": 376,
+      "panelScrollWidth": 376,
+      "clipped": []
+    },
+    {
+      "viewportWidth": 960,
+      "documentClientWidth": 960,
+      "documentScrollWidth": 960,
+      "panelClientWidth": 924,
+      "panelScrollWidth": 924,
+      "clipped": []
+    },
+    {
+      "viewportWidth": 768,
+      "documentClientWidth": 768,
+      "documentScrollWidth": 768,
+      "panelClientWidth": 732,
+      "panelScrollWidth": 732,
+      "clipped": []
+    }
+  ],
+  "exportedBytes": 892922,
+  "exportedMimeType": "video/webm;codecs=vp9",
+  "errorCount": 0
+}
