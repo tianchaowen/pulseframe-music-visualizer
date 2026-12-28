@@ -1,0 +1,151 @@
+{
+  "version": "1.0.0",
+  "defaultPresetId": "neon-ring",
+  "presets": [
+    {
+      "id": "neon-ring",
+      "name": "环形霓虹频谱",
+      "englishName": "Neon Ring Spectrum",
+      "description": "以径向脉冲光环与霓虹频谱射线为核心，强调节拍中心的爆发感与赛博霓虹纵深。",
+      "palette": {
+        "backgroundStart": "#070914",
+        "backgroundEnd": "#11162c",
+        "primary": "#22d3ee",
+        "secondary": "#e879f9",
+        "accent": "#6366f1",
+        "highlight": "#f8fafc",
+        "grid": "rgba(99, 102, 241, 0.16)",
+        "subtitleBg": "rgba(7, 9, 20, 0.68)",
+        "subtitleText": "#f8fafc"
+      },
+      "gradients": {
+        "ringStops": [
+          { "offset": 0, "color": "#22d3ee" },
+          { "offset": 0.5, "color": "#818cf8" },
+          { "offset": 1, "color": "#e879f9" }
+        ],
+        "coreStops": [
+          { "offset": 0, "color": "rgba(34, 211, 238, 0.55)" },
+          { "offset": 0.55, "color": "rgba(129, 140, 248, 0.22)" },
+          { "offset": 1, "color": "rgba(7, 9, 20, 0)" }
+        ]
+      },
+      "effects": {
+        "glowBlur": 22,
+        "secondaryGlowBlur": 12,
+        "ringSegments": 96,
+        "baseRadiusRatio": 0.23,
+        "maxBarLengthRatio": 0.19,
+        "rotationSpeed": 0.24,
+        "shockwaveDecay": 0.92,
+        "particleCount": 48,
+        "particleSpeed": 1.15
+      },
+      "fft": {
+        "fftSize": 1024,
+        "minBin": 2,
+        "maxBin": 220,
+        "smoothing": 0.72,
+        "gain": 1.25,
+        "beatBoost": 0.42
+      }
+    },
+    {
+      "id": "mirrored-bars",
+      "name": "镜像柱状波形",
+      "englishName": "Mirrored Bar Waveform",
+      "description": "上下对称的演播室级柱状频谱，融合峰值保持帽、中轴波形线与节拍倒影光晕。",
+      "palette": {
+        "backgroundStart": "#090d16",
+        "backgroundEnd": "#131c2e",
+        "primary": "#38bdf8",
+        "secondary": "#34d399",
+        "accent": "#fbbf24",
+        "highlight": "#fb7185",
+        "grid": "rgba(56, 189, 248, 0.12)",
+        "subtitleBg": "rgba(9, 13, 22, 0.72)",
+        "subtitleText": "#f1f5f9"
+      },
+      "gradients": {
+        "barStops": [
+          { "offset": 0, "color": "#38bdf8" },
+          { "offset": 0.4, "color": "#34d399" },
+          { "offset": 0.78, "color": "#fbbf24" },
+          { "offset": 1, "color": "#fb7185" }
+        ],
+        "centerGlowStops": [
+          { "offset": 0, "color": "rgba(56, 189, 248, 0.42)" },
+          { "offset": 0.6, "color": "rgba(52, 211, 153, 0.14)" },
+          { "offset": 1, "color": "rgba(9, 13, 22, 0)" }
+        ]
+      },
+      "effects": {
+        "glowBlur": 16,
+        "secondaryGlowBlur": 8,
+        "barCountLandscape": 64,
+        "barCountPortrait": 40,
+        "barGapRatio": 0.28,
+        "maxBarHeightRatio": 0.34,
+        "peakGravity": 0.012,
+        "waveStrokeWidth": 2.2,
+        "particleCount": 24,
+        "particleSpeed": 0.85
+      },
+      "fft": {
+        "fftSize": 1024,
+        "minBin": 1,
+        "maxBin": 256,
+        "smoothing": 0.75,
+        "gain": 1.18,
+        "beatBoost": 0.35
+      }
+    },
+    {
+      "id": "particle-nebula",
+      "name": "节拍粒子星云",
+      "englishName": "Beat Particle Nebula",
+      "description": "随低频重击向外脉冲扩散的多层宇宙星云与连线粒子群，呈现梦幻电子氛围。",
+      "palette": {
+        "backgroundStart": "#06040f",
+        "backgroundEnd": "#180d33",
+        "primary": "#c084fc",
+        "secondary": "#38bdf8",
+        "accent": "#f472b6",
+        "highlight": "#fde68a",
+        "grid": "rgba(192, 132, 252, 0.1)",
+        "subtitleBg": "rgba(10, 6, 24, 0.7)",
+        "subtitleText": "#faf5ff"
+      },
+      "gradients": {
+        "nebulaCloudStops": [
+          { "offset": 0, "color": "rgba(244, 114, 182, 0.38)" },
+          { "offset": 0.45, "color": "rgba(139, 92, 246, 0.22)" },
+          { "offset": 1, "color": "rgba(6, 4, 15, 0)" }
+        ],
+        "secondaryCloudStops": [
+          { "offset": 0, "color": "rgba(56, 189, 248, 0.32)" },
+          { "offset": 0.5, "color": "rgba(99, 102, 241, 0.16)" },
+          { "offset": 1, "color": "rgba(6, 4, 15, 0)" }
+        ]
+      },
+      "effects": {
+        "glowBlur": 26,
+        "secondaryGlowBlur": 14,
+        "particleCount": 140,
+        "particleSpeed": 1.45,
+        "linkDistance": 118,
+        "turbulence": 0.65,
+        "burstForce": 4.8,
+        "orbitPull": 0.018
+      },
+      "fft": {
+        "fftSize": 1024,
+        "minBin": 1,
+        "maxBin": 196,
+        "smoothing": 0.68,
+        "gain": 1.32,
+        "beatBoost": 0.55
+      }
+    }
+  ]
+}

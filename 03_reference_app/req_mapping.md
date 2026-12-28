@@ -1,0 +1,18 @@
+# PulseFrame Studio — 需求追踪矩阵（REQ-01 ~ REQ-12）
+
+本表将 `01_requirements/PRD.md` 中定义的 `REQ-01` 至 `REQ-12` 精确映射至 `03_reference_app/` 的源码文件、核心类/函数及验收检查点。
+
+| 需求编号 | 需求概述 | 核心实现文件 | 关键符号 / 函数 | 验证要点 |
+| :--- | :--- | :--- | :--- | :--- |
+| **REQ-01** | 内置 2 首原创程序化合成曲目与播放控制 | `src/data/demo_synth_tracks.json`<br>`src/audio/synthEngine.ts`<br>`src/main.ts` | `AudioEngine`, `startSynthSequencer()`, `scheduleStep()`, `triggerKick/Snare/HiHat/Bass/Lead/PadChord()`, `selectTrack()`, `togglePlay()` | `demo_synth_tracks.json` 与 `02_inputs/demo_synth_tracks.json` 哈希一致；支持一键播放、暂停与切换《午夜脉冲》《琥珀地平线》。 |
+| **REQ-02** | 本地音频文件拖拽与文件选择上传 | `src/audio/synthEngine.ts`<br>`src/main.ts` | `AudioEngine.loadLocalFile()`, `decodeAudioData()`, `startUploadedBufferPlayback()`, `handleFileUpload()` | 支持点击 `#audio-file-input` 或拖拽文件至 `#upload-dropzone` 本地解码 `audio/*`，实时更新曲目标题、总时长与 `audioSource: 'upload'`。 |
+| **REQ-03** | 实时 FFT 6 频段映射与低频节拍能量检测 | `src/audio/analyzer.ts` | `AudioAnalyzer`, `analyze()`, `computeBandEnergy()`, 动态阈值 `dynamicThreshold`, 节拍脉冲衰减 `beatPulse` | 严格实现 `02_inputs/audio_visual_spec.md` 的 6 频段（20Hz–16kHz）、43 帧滑动均值、上升沿检测、210ms 冷却防抖及指数衰减。 |
+| **REQ-04** | 三套可切换视觉主题预设 | `src/data/presets_spec.json`<br>`src/visuals/renderer.ts`<br>`src/main.ts` | `PulseFrameRenderer`, `renderNeonRing()`, `renderMirroredBars()`, `renderParticleNebula()`, `setActivePreset()` | `presets_spec.json` 与 `02_inputs/presets_spec.json` 哈希一致；可实时切换 `neon-ring`、`mirrored-bars`、`particle-nebula` 且配色/光晕/粒子数严格对齐。 |
+| **REQ-05** | 灵敏度与平滑度实时参数调控 | `src/main.ts`<br>`src/audio/analyzer.ts` | `#sensitivity-slider`, `#smoothing-slider`, `AudioAnalyzer.analyze()` 中的 `gainScale` 与 `effectiveAlpha` | 滑动调节立即更新数值读数、FFT 增益、平滑系数及 `window.__PULSEFRAME_STATE__` 中的 `sensitivity` / `smoothing`。 |
+| **REQ-06** | 实时时间轴进度条与画布内嵌字幕叠加 | `src/visuals/renderer.ts`<br>`src/main.ts` | `drawCanvasOverlays()`, `wrapText()`, `#timeline-scrubber`, `#subtitle-input`, `AudioEngine.seek()` | 进度条实时显示已播/总时长并支持拖动跳转；字幕直接绘制于 Canvas 安全区内并随 WebM 视频一同导出。 |
+| **REQ-07** | 16:9 横屏与 9:16 竖屏一键切换 | `src/visuals/renderer.ts`<br>`src/main.ts`<br>`src/styles.css` | `getDimensionsForAspect()`, `PulseFrameRenderer.applyAspectRatio()`, `applyAspectRatio()`, `#ratio-16-9-btn`, `#ratio-9-16-btn` | 16:9 分辨率为 `1280×720`，9:16 分辨率为 `720×1280`；三套主题、字幕与边框比例自适应重排，录制时自动防误触锁定。 |
+| **REQ-08** | 一键 WebM 视频录制与导出 | `src/recording/recorder.ts`<br>`src/main.ts` | `WebMRecorder`, `selectSupportedWebMMimeType()`, `start()`, `stop()`, `triggerBrowserDownload()`, `handleToggleRecording()` | 使用 `canvas.captureStream(30)` + 可选音频流 + `MediaRecorder`（VP9/VP8/WebM 降级），显示录制时长、编码与导出体积并自动下载 `.webm`。 |
+| **REQ-09** | 100% 离线零外部资源依赖 | `index.html`<br>`src/styles.css`<br>`src/**/*.ts` | 本地系统字体栈 `--font-sans` / `--font-mono`、内联 SVG 图标、纯 Web Audio 合成与 Canvas 2D 绘制 | 源码与构建产物中零 `http://` / `https://` 外链 CDN、零外链字体、零外链图片与零第三方音频文件。 |
+| **REQ-10** | 无头测试模式与只读状态暴露 | `src/state/exposure.ts`<br>`src/audio/analyzer.ts`<br>`src/main.ts` | `installReadOnlyStateExposure()`, `window.__PULSEFRAME_STATE__`, `synthesizeDeterministic()` | 访问 `?testMode=1` 自动启动确定性频谱与节拍渲染；`window.__PULSEFRAME_STATE__` 只读且包含全部 17 个规定字段；无声卡下录制输出 `size > 0` 的 `.webm`。 |
+| **REQ-11** | 高性能渲染与深色音频工作台交互 | `src/styles.css`<br>`src/visuals/renderer.ts`<br>`src/main.ts` | `renderLoop()`, `#beat-led`, `#bands-bars`, `canvas-frame` 响应式舞台布局 | 流畅帧循环、6 频段实时电平表、节拍指示灯、低干扰深色工作台 UI 及录制期间画幅保护。 |
+| **REQ-12** | 工程化构建、静态类型校验与容器化部署 | `package.json`<br>`package-lock.json`<br>`tsconfig.json`<br>`Dockerfile`<br>`README.md` | `npm ci`, `npm run typecheck`, `npm run build`, `node:20-bookworm-slim` 多阶段构建 | `npm ci` / `typecheck` / `build` 零错误通过；`03_reference_app/` 自包含可直接执行 `docker build`。 |

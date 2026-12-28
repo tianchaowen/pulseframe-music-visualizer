@@ -1,0 +1,85 @@
+{
+  "version": "1.0.0",
+  "tracks": [
+    {
+      "id": "midnight-pulse",
+      "title": "午夜脉冲",
+      "englishTitle": "Midnight Pulse",
+      "artist": "PulseFrame Synth Lab",
+      "genre": "Synthwave / Melodic Electro",
+      "bpm": 124,
+      "key": "A minor",
+      "scale": ["A", "B", "C", "D", "E", "F", "G"],
+      "durationSeconds": 32,
+      "stepsPerBar": 16,
+      "defaultSubtitle": "PulseFrame Studio · 午夜脉冲 (124 BPM · A Minor)",
+      "synth": {
+        "bassWaveform": "sawtooth",
+        "leadWaveform": "triangle",
+        "padWaveform": "sine",
+        "masterGain": 0.58,
+        "bassFilterCutoffHz": 460,
+        "leadFilterCutoffHz": 2400
+      },
+      "patterns": {
+        "kick": [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0],
+        "snare": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+        "hihat": [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0],
+        "bassHz": [
+          110.0, 0, 110.0, 0, 110.0, 0, 130.81, 0,
+          87.31, 0, 87.31, 0, 98.0, 0, 110.0, 0
+        ],
+        "leadHz": [
+          440.0, 0, 523.25, 659.25, 0, 587.33, 523.25, 0,
+          392.0, 0, 440.0, 523.25, 659.25, 0, 783.99, 659.25
+        ],
+        "padChordsHz": [
+          [220.0, 261.63, 329.63],
+          [174.61, 220.0, 261.63],
+          [196.0, 246.94, 293.66],
+          [164.81, 220.0, 329.63]
+        ]
+      }
+    },
+    {
+      "id": "amber-horizon",
+      "title": "琥珀地平线",
+      "englishTitle": "Amber Horizon",
+      "artist": "PulseFrame Synth Lab",
+      "genre": "Deep Cyber Chill / Breakbeat",
+      "bpm": 110,
+      "key": "D minor",
+      "scale": ["D", "E", "F", "G", "A", "Bb", "C"],
+      "durationSeconds": 36,
+      "stepsPerBar": 16,
+      "defaultSubtitle": "PulseFrame Studio · 琥珀地平线 (110 BPM · D Minor)",
+      "synth": {
+        "bassWaveform": "triangle",
+        "leadWaveform": "sine",
+        "padWaveform": "triangle",
+        "masterGain": 0.56,
+        "bassFilterCutoffHz": 380,
+        "leadFilterCutoffHz": 1900
+      },
+      "patterns": {
+        "kick": [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0],
+        "snare": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+        "hihat": [1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1],
+        "bassHz": [
+          73.42, 0, 0, 73.42, 87.31, 0, 73.42, 0,
+          116.54, 0, 110.0, 0, 98.0, 0, 87.31, 0
+        ],
+        "leadHz": [
+          293.66, 0, 349.23, 0, 440.0, 523.25, 0, 440.0,
+          349.23, 0, 329.63, 293.66, 0, 392.0, 440.0, 0
+        ],
+        "padChordsHz": [
+          [146.83, 220.0, 349.23],
+          [116.54, 174.61, 293.66],
+          [130.81, 196.0, 329.63],
+          [110.0, 164.81, 261.63]
+        ]
+      }
+    }
+  ]
+}
