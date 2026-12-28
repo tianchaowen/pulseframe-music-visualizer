@@ -2,4 +2,9 @@
 dist/
 .DS_Store
 *.log
-
+!04_rubric/evidence/console-errors.log
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
